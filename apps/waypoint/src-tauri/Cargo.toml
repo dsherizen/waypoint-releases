@@ -1,0 +1,58 @@
+[package]
+name = "waypoint"
+version = "2.2.0"
+description = "Waypoint: a desktop checklist for what you are working on."
+edition = "2021"
+rust-version = "1.77.2"
+publish = false
+
+[lib]
+# The `_lib` suffix keeps the library name distinct from the binary name, which
+# is required on Windows. See https://github.com/rust-lang/cargo/issues/8519
+name = "waypoint_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# `tray-icon` is off by default. Without it there is no tray at all, and
+# minimising to the tray would minimise to nowhere.
+tauri = { version = "2", features = ["tray-icon"] }
+# Required even though this crate never names them: `tauri::generate_context!`
+# expands to code that references `::serde` and `::serde_json` in the crate root.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# The `sqlite` feature is not enabled by default; without it there is no
+# database backend at all.
+tauri-plugin-sql = { version = "2", features = ["sqlite"] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+# Used directly for the one dialog that cannot go through the plugin: a startup
+# failure happens before there is an app handle to ask for it.
+rfd = "0.16"
+tauri-plugin-fs = "2"
+# The quick-add hotkey.
+tauri-plugin-global-shortcut = "2"
+# Check-back and block-over alerts.
+tauri-plugin-notification = "2"
+# "Start with Windows".
+tauri-plugin-autostart = "2"
+# Closing hides to the tray, so a second launch must bring that window back
+# rather than start a second copy against the same database.
+tauri-plugin-single-instance = "2"
+
+# The idle check reads the time of the last input. There is no official plugin.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_System_SystemInformation",
+] }
+
+# https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

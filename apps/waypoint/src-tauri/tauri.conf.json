@@ -1,0 +1,86 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Waypoint",
+  "mainBinaryName": "waypoint",
+  "version": "2.2.0",
+  "identifier": "app.waypoint.checklist",
+  "build": {
+    "beforeDevCommand": "npm run waypoint:frontend:dev",
+    "devUrl": "http://localhost:1430",
+    "beforeBuildCommand": "npm run waypoint:frontend:build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Waypoint",
+        "width": 980,
+        "height": 720,
+        "minWidth": 760,
+        "minHeight": 560,
+        "resizable": true,
+        "center": true,
+        "dragDropEnabled": false,
+        "visible": false
+      },
+      {
+        "label": "task",
+        "title": "Waypoint widget",
+        "width": 360,
+        "height": 120,
+        "resizable": false,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "visible": false,
+        "center": false,
+        "focus": false,
+        "dragDropEnabled": false
+      },
+      {
+        "label": "quick",
+        "title": "Waypoint quick add",
+        "width": 440,
+        "height": 64,
+        "resizable": false,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "visible": false,
+        "center": true,
+        "focus": true,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'",
+      "capabilities": ["default", "task-widget", "quick-add"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Waypoint",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "shortDescription": "A checklist for what you are working on.",
+    "longDescription": "Waypoint is a private desktop checklist: one Now item with a timer, sub-steps and notes, a Waiting list for things blocked on someone else, and a small always-on-top widget. Your list stays on your machine.",
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      }
+    }
+  },
+  "plugins": {
+    "sql": {
+      "preload": ["sqlite:checklist.db"]
+    }
+  }
+}

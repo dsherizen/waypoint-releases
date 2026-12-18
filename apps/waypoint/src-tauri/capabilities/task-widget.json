@@ -1,0 +1,21 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "task-widget",
+  "description": "The always-on-top widget. It reads and writes the checklist, resizes itself to its content, can be dragged, hides itself, brings the main window forward, and tells the main window when it changed something. No dialogs, filesystem, or links.",
+  "local": true,
+  "windows": ["task"],
+  "permissions": [
+    "core:default",
+    "sql:default",
+    "sql:allow-execute",
+    "core:window:allow-set-size",
+    "core:window:allow-set-position",
+    "core:window:allow-hide",
+    "core:window:allow-start-dragging",
+    "core:event:allow-emit",
+    "core:event:allow-listen",
+    "core:window:allow-show",
+    "core:window:allow-unminimize",
+    "core:window:allow-set-focus"
+  ]
+}

@@ -1,0 +1,131 @@
+/*
+ * Design tokens.
+ *
+ * Two typographic voices: prose is set in a humanist sans, and every measured
+ * quantity — timers, counts, durations, field labels — is set in tabular
+ * monospace. That split is the app's character: laboratory notation, not app
+ * chrome. Tabular figures also stop the timer from jittering as digits change.
+ *
+ * Colour follows docs/DESIGN_SYSTEM.md. Every token used for text clears WCAG AA
+ * (4.5:1) against every surface it is placed on, in both themes — including
+ * `--text-faint`, which carries small print such as feed dates and the "optional"
+ * markers and so must meet the same bar rather than a relaxed one. The pairings
+ * are asserted in tokens.test.ts, so a colour tweak that breaks one fails the
+ * build rather than shipping.
+ */
+
+:root {
+  /* Type */
+  --font-sans:
+    'Segoe UI Variable Text', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
+    system-ui, sans-serif;
+  --font-mono:
+    'Cascadia Mono', 'Cascadia Code', ui-monospace, 'SF Mono', Consolas, 'Liberation Mono',
+    monospace;
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.3125rem;
+  --text-xl: 1.625rem;
+  /* Sized so `mm:ss` fits inside the dial with margin; `h:mm:ss` uses the long
+     variant, because seven monospace figures do not fit at the larger size. */
+  --text-timer: 3rem;
+  --text-timer-long: 2rem;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  /* Space: a 4px base, used strictly */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.75rem;
+  --space-8: 4rem;
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --rail-width: 13rem;
+  --content-max: 56rem; /* ~900px */
+
+  --duration-fast: 90ms;
+  --duration-base: 160ms;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark: deep charcoal, never pure black. */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #16191c;
+  --bg-inset: #101316;
+  --surface: #1e2226;
+  --surface-raised: #262b30;
+  --surface-hover: #2c3237;
+
+  --border: #333a41;
+  --border-strong: #454e56;
+
+  --text: #ece7e1; /* warm near-white */
+  --text-muted: #9ba4ac;
+  --text-faint: #8d969e;
+
+  --accent: #4fb0a8; /* muted teal */
+  --accent-hover: #5cc0b7;
+  --accent-quiet: #2a4a49;
+  --on-accent: #0f1214;
+
+  --lime: #a6c46a; /* restrained, used sparingly */
+  --lime-quiet: #37432a;
+
+  --warning: #d9a24a;
+  --warning-quiet: #453416;
+  --error: #d2716a;
+  --error-quiet: #47231f;
+
+  --focus: #7fd0c8;
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 24%);
+}
+
+/* Light: warm off-white, deep charcoal text, same teal at accessible contrast. */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f6f4f1;
+  --bg-inset: #efece8;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-hover: #f2efeb;
+
+  --border: #d2cbc3;
+  --border-strong: #b4aca3;
+
+  --text: #1c2024;
+  --text-muted: #565e65;
+  --text-faint: #626b72;
+
+  --accent: #1b6b65;
+  --accent-hover: #155852;
+  --accent-quiet: #dceceb;
+  --on-accent: #ffffff;
+
+  --lime: #55701f;
+  --lime-quiet: #e8efd8;
+
+  --warning: #8a5f22;
+  --warning-quiet: #f6ecd8;
+  --error: #a8443d;
+  --error-quiet: #f7e3e1;
+
+  --focus: #1b6b65;
+  --shadow: 0 1px 2px rgb(28 32 36 / 8%), 0 6px 20px rgb(28 32 36 / 8%);
+}
